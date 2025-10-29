@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: core_readings_with_meta
+    description: "Readings enriched with well metadata and downtime flag."
+    columns:
+      - name: ts_utc
+        description: "UTC timestamp of the reading."
+        tests: [not_null]
+      - name: is_downtime
+        description: "1 when oil/gas/water are all zero; else 0."

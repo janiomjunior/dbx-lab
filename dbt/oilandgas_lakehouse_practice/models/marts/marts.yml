@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: mart_daily_production
+    description: "{{ doc('platform_overview') }}"
+    columns:
+      - name: prod_day
+        tests: [not_null]
+
+  - name: mart_top10_wells_by_oil
+    description: "Top-10 wells per day by oil production."

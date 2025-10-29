@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    description: "Raw landing (CSV→Delta) for wells and hourly readings."
+    tables:
+      - name: wells
+        description: "Well master data (id, field, operator, lat/lon, status)."
+      - name: well_readings_hourly
+        description: "Hourly production per well (oil/gas/water) in UTC."
+
+models:
+  - name: stg_wells
+    description: "Typed, cleaned copy of bronze.wells."
+    columns:
+      - name: well_id
+        description: "Unique well identifier."
+        tests: [not_null, unique]
+      - name: status
+        description: "Operational status of the well."
+
+  - name: stg_well_readings
+    description: "Typed readings with parsed timestamps."
+    columns:
+      - name: ts_utc
+        description: "Reading timestamp in UTC."
+        tests: [not_null]
+      - name: well_id
+        description: "FK to stg_wells.well_id."
+        tests:
+          - relationships:
+              arguments:              # <-- fixes the deprecation warning
+                to: ref('stg_wells')
+                field: well_id
+      - name: oil_bbl
+        description: "Oil volume in barrels."
+      - name: gas_mcf
+        description: "Gas volume in MCF."
+      - name: water_bbl
+        description: "Water volume in barrels."
